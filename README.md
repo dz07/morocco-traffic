@@ -2,6 +2,17 @@
 
 A Claude plugin for Moroccan traffic tickets (مدونة السير, Law 52.05 and Decree 2.10.420). See [the plugin README](plugins/morocco-traffic/README.md) for what it does.
 
+## Read the law
+
+For anyone who wants the source itself, not a summary:
+
+- **[Law 52.05, مدونة السير على الطرق (PDF, Arabic, 126 pages)](law-52-05-2024-07-10.pdf)**: consolidated version of 10 July 2024 published by the Secrétariat Général du Gouvernement. Page numbers quoted by the plugin are the PDF viewer's pages (printed footer + 1). Where to start: licence points p. 11 and p. 40–41, contraventions and fine classes p. 76–82, fixed fines and payment p. 93–96, contesting p. 97, immobilisation and impound p. 42–50, alcohol p. 89–90.
+- **[Decree 2.10.420, the rules of the road](https://adala.justice.gov.ma/api/uploads/2024/11/25/%D9%85%D9%80%D8%B1%D8%B3%D9%80%D9%88%D9%85%20%D8%B1%D9%82%D9%80%D9%85%202.10.420%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A3%D8%AD%D9%83%D8%A7%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%2052.05%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D9%85%D8%AF%D9%88%D9%86%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A...%20%281%29-1732543397046.pdf)** (Ministry of Justice portal, Arabic, 50 pages): priority, roundabouts, signalling, speed limits, parking.
+- **[Common offences, precomputed](plugins/morocco-traffic/skills/traffic/references/offences.md)**: about 50 offences with article, page, class, fine, points and impound, plus how points are counted and recovered.
+- **[Worked cases](plugins/morocco-traffic/skills/traffic/references/cases.md)**: roundabout, motorcycle stunt, alcohol test, accident, points over time.
+
+Only the texts published in the Bulletin Officiel are binding; the consolidated PDF says so on its cover.
+
 ## Install
 
 **claude.ai or the Claude desktop app:** Customize > Plugins > Add > Add marketplace, then paste `https://github.com/dz07/morocco-traffic` and add **Morocco Traffic Law**. Skills need code execution turned on in settings.
@@ -18,6 +29,7 @@ Update later with `claude plugin marketplace update morocco-traffic`.
 ## Layout
 
 ```
+law-52-05-2024-07-10.pdf            the law itself, for reading
 .claude-plugin/marketplace.json     the marketplace (this repo)
 plugins/morocco-traffic/            the plugin
   skills/traffic/SKILL.md           instructions for Claude

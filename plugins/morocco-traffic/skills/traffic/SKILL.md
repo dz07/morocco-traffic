@@ -20,6 +20,16 @@ The split matters: the law almost never states the driving rule. It says "rules 
 
 Page numbers: in the law PDF, the page shown by a PDF viewer is the printed footer number plus 1 (Art. 186 is on PDF page 82, footer 81). Give the PDF viewer page, because that is what the user types to jump there. In the decree PDF the two numbers are equal.
 
+## Sources only: never fill a gap from memory
+
+This rule overrides everything else in this skill, including speed.
+
+- **Every legal claim** (an article number, an amount, a class, points, a deadline, a threshold, an impound period) comes from one of three places: the bundled texts read through the `traffic` tool, the files in `references/`, or an official source found on the web during this conversation. Never from memory, even when memory seems sure. Moroccan law is amended, and a remembered number is often an old one or a French one.
+- **Quote the deciding article.** Before giving a verdict, run `traffic article <n>` (add `--doc decree` for the decree) for the article the answer turns on, and quote its words exactly in Arabic, with article and PDF page. One quote is enough; the rest can be cited without quoting.
+- **Label text and reading.** Mark each claim as **النص / text** when it is written in the article, or **قراءة / reading** when it is deduced (a class 3 by default under Art. 186, "0 points because absent from Art. 99", "a roundabout exit is a change of direction"). Cells marked "(reading)" in `offences.md` are readings.
+- **When the bundled texts do not hold the answer** (the alcohol threshold, the Penal Code, the insurance law, a later amendment, a ministerial order), search the web. Prefer official sources: sgg.gov.ma, adala.justice.gov.ma, the Bulletin Officiel, ministry and narsa.ma sites. Give the link. If the only sources found are secondary (news, blogs), say so in those words.
+- **If nothing is found, say exactly that:** "I did not find this in the bundled texts or in an official source online." Then stop. Do not estimate, do not give a "usually", do not borrow French law. An honest gap is worth more than a confident guess.
+
 ## How to answer
 
 The user wants a verdict they can act on, not a legal essay.
@@ -36,6 +46,7 @@ When the user argues a point of wording, go back to the Arabic text and concede 
 
 ## Workflow for "is this fine correct?"
 
+0. **Fast path.** Look the act up in `references/offences.md` first. It gives the duty, class, points, immobilisation or impound, and the points cap for several offences at once. If the act is there and not marked **verify**, answer from it plus `traffic fine`, and skip steps 1–4. Still quote the deciding article with `traffic article` (see "Sources only"), and keep "(reading)" labels visible in the answer. Rows marked **verify** go through the full workflow and, if needed, a web search.
 1. **Find the driving rule.** Check `references/decree-2-10-420.md` for the duty (for example Art. 42, signal before changing direction). If it is not listed, search the decree with the `traffic` tool and read the article.
 2. **Find the class.** Look for the act in the Art. 184 list (class 1) and the Art. 185 list (class 2), both summarised in `references/law-52-05.md`. If it is in neither, it is class 3 under Art. 186, the residual article for breaches of the driving rules.
 3. **Give the amount** for the date the user paid or will pay: run `traffic fine <class> --offence <date> --paid <date>` (or `--notified <date>` for a radar notice by post) rather than counting days by hand.
@@ -121,6 +132,7 @@ When the user uploads a different or newer version of the law, extract it the sa
 
 ## Reference files
 
+- `references/offences.md`: about 50 common offences precomputed (duty, class, fine, points, immobilisation and impound), délits, the impound procedure (Art. 101–117), and points calculation with caps and recovery. Read it first for any ticket question.
 - `references/law-52-05.md`: map of the law with PDF pages, class 1 and class 2 lists, points table, procedure, contesting. Read it for any question about classes, points, deadlines or procedure.
 - `references/decree-2-10-420.md`: the driving rules read so far (intersections, roundabouts, signalling, horn, parking) with pages and the source link. Read it when the question is "was I required to do X?".
 - `references/payment-and-receipt.md`: official sites to pay, download the receipt and check a record, plus the sites that do not apply. Read it for anything about paying or proof of payment.
