@@ -1,0 +1,12 @@
+{
+  "name": "morocco-traffic",
+  "description": "Moroccan road code (مدونة السير) plugin for Claude",
+  "owner": { "name": "Zohair Diab" },
+  "plugins": [
+    {
+      "name": "morocco-traffic",
+      "source": "./plugins/morocco-traffic",
+      "description": "Is this traffic ticket legal? Article, page, fine class, amount by payment date, points, contesting, paying."
+    }
+  ]
+}

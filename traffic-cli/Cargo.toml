@@ -1,0 +1,16 @@
+[package]
+name = "traffic"
+version = "0.1.0"
+edition = "2021"
+description = "Look up Moroccan road code articles (Law 52.05, Decree 2.10.420) and compute fixed fines"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

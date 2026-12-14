@@ -1,0 +1,39 @@
+name: build
+
+# Tests the Rust tool, rebuilds the five binaries and commits them to the plugin,
+# because installed plugins run the committed binaries, not the source.
+on:
+  push:
+    branches: [main]
+    paths:
+      - traffic-cli/**
+      - plugins/morocco-traffic/skills/traffic/assets/**
+      - .github/workflows/build.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl,aarch64-unknown-linux-musl,x86_64-apple-darwin,aarch64-apple-darwin,x86_64-pc-windows-gnu
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ziglang cargo-zigbuild
+      - run: cargo test --release --manifest-path traffic-cli/Cargo.toml
+      - run: ./traffic-cli/build-dist.sh
+      - run: sh plugins/morocco-traffic/skills/traffic/scripts/traffic article 186 | head -1
+      - name: Commit binaries
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add plugins/morocco-traffic/skills/traffic/scripts/dist
+          git diff --cached --quiet || { git commit -m "Rebuild traffic binaries [skip ci]" && git push; }
