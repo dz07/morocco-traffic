@@ -1,0 +1,12 @@
+{
+  "name": "morocco-traffic",
+  "interface": { "displayName": "Morocco Traffic Law" },
+  "plugins": [
+    {
+      "name": "morocco-traffic",
+      "source": { "source": "local", "path": "./plugins/morocco-traffic" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

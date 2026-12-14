@@ -26,12 +26,37 @@ claude plugin install morocco-traffic@morocco-traffic
 
 Update later with `claude plugin marketplace update morocco-traffic`.
 
+### Other agents
+
+Claude is the main target: the skill is written and tested for it. The same skill folder also loads in other agents that read the open Agent Skills format (`SKILL.md`). They get the same texts, tool and rules, but they are not tested as closely.
+
+**OpenAI Codex CLI and the ChatGPT desktop app** (repo marketplace in `.agents/plugins/marketplace.json`):
+
+```sh
+codex plugin marketplace add dz07/morocco-traffic
+```
+
+```sh
+codex plugin add morocco-traffic@morocco-traffic
+```
+
+Or run `codex`, type `/plugins` and install **Morocco Traffic Law**. In the ChatGPT desktop app, open the Plugins tab. Update with `codex plugin marketplace upgrade morocco-traffic`.
+
+**Gemini CLI** (skill only, no extension needed; add `--consent` to skip the confirmation prompt):
+
+```sh
+gemini skills install https://github.com/dz07/morocco-traffic.git --path plugins/morocco-traffic/skills/traffic
+```
+
 ## Layout
 
 ```
 law-52-05-2024-07-10.pdf            the law itself, for reading
-.claude-plugin/marketplace.json     the marketplace (this repo)
+.claude-plugin/marketplace.json     the Claude marketplace (main)
+.agents/plugins/marketplace.json    the Codex / ChatGPT marketplace
 plugins/morocco-traffic/            the plugin
+  .claude-plugin/plugin.json        Claude manifest (main)
+  plugin.json                       portable manifest (Codex, ChatGPT)
   skills/traffic/SKILL.md           instructions for Claude
   skills/traffic/references/        law map, decree notes, payment, worked examples
   skills/traffic/assets/            extracted text of both legal texts
@@ -49,7 +74,7 @@ cargo run --release --manifest-path traffic-cli/Cargo.toml -- article 186
 
 The texts are compiled into the binary, so after changing `traffic-cli/` or `assets/`, rebuild the binaries. Pushing to `main` does it: the `build` workflow runs the tests, cross-compiles the five binaries with cargo-zigbuild and commits them. To build locally: `pip install ziglang cargo-zigbuild`, add the five rustup targets listed in `traffic-cli/build-dist.sh`, then run it.
 
-Raise `version` in `plugins/morocco-traffic/.claude-plugin/plugin.json` on each release.
+Raise `version` on each release in both manifests: `plugins/morocco-traffic/.claude-plugin/plugin.json` and `plugins/morocco-traffic/plugin.json`. Keep the skill itself agent-neutral: anything Claude-specific in `SKILL.md` needs a fallback, as `${CLAUDE_SKILL_DIR}` already has.
 
 ## Contributing
 
