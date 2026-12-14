@@ -1,7 +1,7 @@
 {
   "name": "morocco-traffic",
   "displayName": "Morocco Traffic Law",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Checks Moroccan traffic tickets against Law 52.05 and Decree 2.10.420: the exact article and PDF page, fine class, amount by payment date, licence points, how to contest, and where to pay and get the receipt.",
   "author": { "name": "Zohair Diab" },
   "repository": "https://github.com/dz07/morocco-traffic",
